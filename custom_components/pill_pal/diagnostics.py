@@ -1,15 +1,20 @@
-"""Diagnostics. The grant key is the one secret here, and it never leaves."""
+"""Diagnostics. People attach these to public issues, so anything that names the
+household, its network or its reminders is redacted, along with the grant key."""
 from __future__ import annotations
 
 from typing import Any
 
 from homeassistant.components.diagnostics import async_redact_data
+from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
 
 from . import PillPalConfigEntry
 from .const import CONF_GRANT_KEY
 
-REDACT = {CONF_GRANT_KEY}
+# async_redact_data matches these keys at any depth: the Wi-Fi name and lamp IP under
+# `network`, the controller names on statuses, the text on statuses, and reminder,
+# schedule and occurrence names.
+REDACT = {CONF_GRANT_KEY, CONF_HOST, "ssid", "ip", "ownerLabel", "label", "name"}
 
 
 async def async_get_config_entry_diagnostics(
@@ -19,5 +24,5 @@ async def async_get_config_entry_diagnostics(
     return {
         "entry": async_redact_data(dict(entry.data), REDACT),
         "stream_connected": runtime.stream.connected,
-        "state": runtime.coordinator.data,
+        "state": async_redact_data(runtime.coordinator.data, REDACT),
     }

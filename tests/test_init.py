@@ -359,3 +359,26 @@ async def test_a_reminder_acknowledged_elsewhere(hass: HomeAssistant, entry, lam
     assert last.state == "done"
     assert last.attributes["occurrence_id"] == 2
     assert last.attributes["options"] == ["done", "missed", "snoozed"]
+
+
+async def test_diagnostics_redact_household_details(hass: HomeAssistant, entry, lamp) -> None:
+    from custom_components.pill_pal.diagnostics import async_get_config_entry_diagnostics
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    snapshot = {
+        **SNAPSHOT,
+        "reminders": [{"id": 1, "name": "Mum's tablets"}],
+        "occurrences": [{**SNAPSHOT["occurrences"][0], "name": "Morning dose"}],
+    }
+    entry.runtime_data.coordinator.async_set_updated_data(snapshot)
+    diag = await async_get_config_entry_diagnostics(hass, entry)
+    text = repr(diag)
+
+    for secret in ("192.0.2.5", "00" * 32, "Cole wifi", "192.168.86.182", "Chris's phone",
+                   "Garage door open", "Mum's tablets", "Morning dose"):
+        assert secret not in text
+    assert diag["entry"][CONF_PORT] == 8080
+    assert diag["state"]["network"]["rssi"] == -57
+    assert diag["state"]["deviceId"] == DEVICE
