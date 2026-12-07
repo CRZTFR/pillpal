@@ -11,7 +11,7 @@ delete them, and the lamp refuses it if asked.
 
 | Part | Version |
 | --- | --- |
-| This integration | 0.4.0 |
+| This integration | 0.4.1 |
 | Home Assistant | 2026.2.3 |
 | Lamp firmware | 2026.09.30.3 |
 
