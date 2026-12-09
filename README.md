@@ -29,8 +29,8 @@ than the one above have not been tried.
 
 [![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=CRZTFR&repository=pillpal&category=integration)
 
-1. In HACS, add `https://github.com/CRZTFR/pillpal` as a custom repository of type
-   Integration, then install Pill Pal. The button above does this for you.
+1. Pill Pal is in the default HACS store. Open HACS, search for Pill Pal and download
+   it. The button above takes you straight to it.
 2. Restart Home Assistant.
 3. Home Assistant finds the lamp on its own and offers it under Settings > Devices &
    services. If it does not, choose Add integration > Pill Pal and enter the lamp's
